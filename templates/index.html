@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grade Prediction</title>
+    <style>
+        :root {
+            --primary: #1eab46;
+            --secondary: #20ab51;
+            --bg: #3ba2ba;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(at 0% 0%, rgb(34, 109, 117) 0, transparent 50%),
+                radial-gradient(at 50% 0%, rgb(72, 181, 42) 0, transparent 50%),
+                radial-gradient(at 100% 0%, rgb(28, 131, 154) 0, transparent 50%);
+            color: var(--text);
+
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            background: linear-gradient(to right, #5ac10c, #58bd0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        select,
+        input {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        select:focus,
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 2rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px rgba(168, 85, 247, 0.5);
+        }
+
+        .result {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 0.5rem;
+            text-align: center;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .result h2 {
+            margin: 0;
+            color: #34d399;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Student Grade Predictor</h1>
+
+            <form action="/predict" method="post">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Student Age</label>
+                        <select name="Student_Age" required>
+                            <option value="18">18</option>
+                            <option value="19-22">19-22</option>
+                            <option value="23-27">23-27</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Sex</label>
+                        <select name="Sex" required>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>High School Type</label>
+                        <select name="High_School_Type" required>
+                            <option value="State">State</option>
+                            <option value="Private">Private</option>
+                    
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Scholarship</label>
+                        <select name="Scholarship" required>
+                            <option value="nan">None</option>
+                            <option value="25%">25%</option>
+                            <option value="50%">50%</option>
+                            <option value="75%">75%</option>
+                            <option value="100%">100%</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Additional Work</label>
+                        <select name="Additional_Work" required>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Sports Activity</label>
+                        <select name="Sports_activity" required>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Transportation</label>
+                        <select name="Transportation" required>
+                            <option value="Private">Private</option>
+                            <option value="Bus">Bus</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Weekly Study Hours</label>
+                        <select name="Weekly_Study_Hours" required>
+                            <option value="0">0</option>
+                            <option value="2">2</option>
+                            <option value="8">8</option>
+                            <option value="12">12</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Attendance</label>
+                        <select name="Attendance" required>
+                            <option value="Always">Always</option>
+                            <option value="Sometimes">Sometimes</option>
+                            <option value="Never">Never</option>
+                            <option value="3">3 (Rare)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Reading</label>
+                        <select name="Reading" required>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Notes</label>
+                        <select name="Notes" required>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Listening in Class</label>
+                        <select name="Listening_in_Class" required>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Project Work</label>
+                        <select name="Project_work" required>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit">Predict Grade</button>
+            </form>
+
+            {% if prediction %}
+            <div class="result">
+                <h2>Predicted Grade: {{ prediction }}</h2>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+
+</html>
