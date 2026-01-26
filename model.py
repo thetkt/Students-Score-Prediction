@@ -19,11 +19,20 @@ X = pd.get_dummies(X)
 
 # Train-test split
 X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42
+    X, y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
 )
 
+
 # Model
-model = RandomForestClassifier(n_estimators=200, random_state=42)
+model = RandomForestClassifier(
+    n_estimators=300,
+    random_state=42,
+    class_weight="balanced"
+)
+
 
 # Train
 model.fit(X_train, y_train)
@@ -33,7 +42,7 @@ y_pred = model.predict(X_test)
 
 # Evaluation
 print("Accuracy:", accuracy_score(y_test, y_pred))
-print("\nClassification Report:\n", classification_report(y_test, y_pred))
+print("\nClassification Report:\n", classification_report(y_test, y_pred, zero_division=0))
 
 # Save model and column names (crucial for ensuring input shape matches during inference)
 joblib.dump(model, "student_model.pkl")
